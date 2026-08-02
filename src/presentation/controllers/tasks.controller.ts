@@ -2,17 +2,22 @@ import type { NextFunction, Request, Response } from 'express';
 import { CreateTaskUseCase } from '../../application/use-cases/create-task.use-case.js';
 import { DeleteTaskUseCase } from '../../application/use-cases/delete-task.use-case.js';
 import { GetAllTasksUseCase } from '../../application/use-cases/get-all-tasks.use-case.js';
+import { GetCompletedTasksUseCase } from '../../application/use-cases/get-completed-tasks.use-case.js';
 import { GetTaskByIdUseCase } from '../../application/use-cases/get-task-by-id.use-case.js';
 import { UpdateTaskUseCase } from '../../application/use-cases/update-task.use-case.js';
 import { AppError } from '../../shared/errors/app-error.js';
 
 export class TasksController {
+  findCompleted(arg0: string, findCompleted: any) {
+    throw new Error('Method not implemented.');
+  }
   constructor(
     private readonly getAllTasks: GetAllTasksUseCase,
     private readonly getTaskById: GetTaskByIdUseCase,
     private readonly createTask: CreateTaskUseCase,
     private readonly updateTask: UpdateTaskUseCase,
     private readonly deleteTask: DeleteTaskUseCase,
+    private readonly getCompletedTasks: GetCompletedTasksUseCase,
   ) {}
 
   findAll = async (
@@ -22,7 +27,11 @@ export class TasksController {
   ): Promise<void> => {
     try {
       const tasks = await this.getAllTasks.execute();
-      res.status(200).json({ requestTime: req.requestTime, tasks });
+      res.status(200).json({ 
+        requestId: req.requestId,
+        requestTime: req.requestTime,
+        tasks,
+      });
     } catch (error) {
       next(error);
     }

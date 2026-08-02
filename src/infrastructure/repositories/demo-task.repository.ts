@@ -25,6 +25,11 @@ export class DemoTaskRepository implements TaskRepository {
     return [...this.tasks];
   }
 
+  // Внутри класса DemoTaskRepository добавьте этот метод:
+async findCompleted(): Promise<Task[]> {
+  return this.tasks.filter((task) => task.isCompleted);
+}
+
   async findById(id: number): Promise<Task | null> {
     return this.tasks.find((task) => task.id === id) ?? null;
   }

@@ -5,6 +5,7 @@ import type {
   UpdateTaskData,
 } from '../../domain/repositories/task.repository.js';
 
+
 export class InMemoryTaskRepository implements TaskRepository {
   private tasks: Task[] = [];
   private nextId = 1;
@@ -12,6 +13,11 @@ export class InMemoryTaskRepository implements TaskRepository {
   async findAll(): Promise<Task[]> {
     return [...this.tasks];
   }
+
+  async findCompleted(): Promise<Task[]> {
+    return this.tasks.filter((task) => task.isCompleted);
+  }
+
 
   async findById(id: number): Promise<Task | null> {
     return this.tasks.find((task) => task.id === id) ?? null;

@@ -13,6 +13,7 @@ export interface UpdateTaskData {
 
 export interface TaskRepository {
   findAll(): Promise<Task[]>;
+  findCompleted(): Promise<Task[]>;
   findById(id: number): Promise<Task | null>;
   create(data: CreateTaskData): Promise<Task>;
   update(id: number, data: UpdateTaskData): Promise<Task | null>;
